@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.omc/
+.superpowers/
+_*.py
+_s1_*
+build/
+dist/
+out/
+.env
+design_ref/
+/서류서식모음
+/공고 및 제출완성본
+/(과제용) 인트윈_서류작성규칙_v1.1.docx
+/(과제용) 인트윈_입찰정보_DB.xlsx
+/CLAUDE.md
+/CONTEXT.md

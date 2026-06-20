@@ -1,0 +1,36 @@
+diff --git a/node_modules/react-native-css/dist/commonjs/metro/injection-code.js b/node_modules/react-native-css/dist/commonjs/metro/injection-code.js
+index aa5e077..62781c1 100644
+--- a/node_modules/react-native-css/dist/commonjs/metro/injection-code.js
++++ b/node_modules/react-native-css/dist/commonjs/metro/injection-code.js
+@@ -16,11 +16,11 @@ exports.getWebInjectionCode = getWebInjectionCode;
+  * To fix this, we force our code to always import the CSS files, so now the CSS files are in every bundle.
+  */
+ function getWebInjectionCode(filePaths) {
+-  const importStatements = filePaths.map(filePath => `import "${filePath}";`).join("\n");
++  const importStatements = filePaths.map(filePath => `import "${filePath.replace(/\\/g, "/")}";`).join("\n");
+   return Buffer.from(importStatements);
+ }
+ function getNativeInjectionCode(cssFilePaths, values) {
+-  const importStatements = cssFilePaths.map(filePath => `import "${filePath}";`).join("\n");
++  const importStatements = cssFilePaths.map(filePath => `import "${filePath.replace(/\\/g, "/")}";`).join("\n");
+   const contents = values.map(value => `StyleCollection.inject(${JSON.stringify(value)});`).join("\n");
+   return Buffer.from(`import { StyleCollection } from "react-native-css/style-collection";\n${importStatements}\n${contents};export {};`);
+ }
+diff --git a/node_modules/react-native-css/dist/module/metro/injection-code.js b/node_modules/react-native-css/dist/module/metro/injection-code.js
+index 8da6d81..4aa91b3 100644
+--- a/node_modules/react-native-css/dist/module/metro/injection-code.js
++++ b/node_modules/react-native-css/dist/module/metro/injection-code.js
+@@ -11,11 +11,11 @@
+  * To fix this, we force our code to always import the CSS files, so now the CSS files are in every bundle.
+  */
+ export function getWebInjectionCode(filePaths) {
+-  const importStatements = filePaths.map(filePath => `import "${filePath}";`).join("\n");
++  const importStatements = filePaths.map(filePath => `import "${filePath.replace(/\\/g, "/")}";`).join("\n");
+   return Buffer.from(importStatements);
+ }
+ export function getNativeInjectionCode(cssFilePaths, values) {
+-  const importStatements = cssFilePaths.map(filePath => `import "${filePath}";`).join("\n");
++  const importStatements = cssFilePaths.map(filePath => `import "${filePath.replace(/\\/g, "/")}";`).join("\n");
+   const contents = values.map(value => `StyleCollection.inject(${JSON.stringify(value)});`).join("\n");
+   return Buffer.from(`import { StyleCollection } from "react-native-css/style-collection";\n${importStatements}\n${contents};export {};`);
+ }
